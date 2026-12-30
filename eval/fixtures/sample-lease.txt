@@ -6,7 +6,7 @@ property, and no client information. Use for offline layout and retrieval tests.
 Commercial Lease Agreement
 Landlord: Example Holdings Lda (synthetic)
 Tenant: Sample Operations Lda (synthetic)
-Premises: Floor 3 and Floor 4, Rua Exemplo 100, Lisbon (synthetic)
+Premises: Floor 3 and Floor 4, Rua Exemplo 100, Coimbra (synthetic)
 Commencement Date: 1 January 2026
 Initial Term: 5 years
 
@@ -47,7 +47,7 @@ written notice no later than 180 days before the end of the Initial Term.
 
 [PAGE 7 — CLAUSE 12: GOVERNING LAW AND DISPUTES]
 12.1 The parties will first attempt to resolve disputes through negotiation.
-12.2 If negotiation fails, the dispute is referred to the courts of Lisbon.
+12.2 If negotiation fails, the dispute is referred to the courts of Coimbra.
 12.3 This lease is governed by the laws of Portugal.
 
 [PAGE 8 — SIGNATURES]
