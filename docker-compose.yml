@@ -1,0 +1,72 @@
+# Sanitized production blueprint.
+# 1. Pin every image by digest before deployment (replace REPLACE_WITH_PINNED_DIGEST).
+# 2. Copy .env.example to .env and set unique secrets; never commit .env.
+# 3. Application containers attach only to the internal (zero-egress) network.
+# 4. Pull images and model weights while online, then disconnect before starting the lab.
+
+name: edific-sovereign-rag
+
+services:
+  vllm:
+    image: ${VLLM_IMAGE:-vllm/vllm-openai@sha256:REPLACE_WITH_PINNED_DIGEST}
+    command: ["--model", "${VLLM_MODEL:-/models/default}", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    volumes:
+      - ${MODEL_DIR:-./models}:/models:ro
+    ports:
+      - "127.0.0.1:${VLLM_PORT:-8000}:8000"
+    networks:
+      - internal
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: ["gpu"]
+    restart: unless-stopped
+
+  qdrant:
+    image: ${QDRANT_IMAGE:-qdrant/qdrant@sha256:REPLACE_WITH_PINNED_DIGEST}
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks:
+      - internal
+    restart: unless-stopped
+
+  langfuse-db:
+    image: ${POSTGRES_IMAGE:-postgres:16@sha256:REPLACE_WITH_PINNED_DIGEST}
+    environment:
+      POSTGRES_USER: langfuse
+      POSTGRES_PASSWORD: ${LANGFUSE_DB_PASSWORD:?set in .env}
+      POSTGRES_DB: langfuse
+    volumes:
+      - langfuse_db:/var/lib/postgresql/data
+    networks:
+      - internal
+    restart: unless-stopped
+
+  langfuse:
+    image: ${LANGFUSE_IMAGE:-langfuse/langfuse@sha256:REPLACE_WITH_PINNED_DIGEST}
+    depends_on:
+      - langfuse-db
+    environment:
+      DATABASE_URL: postgresql://langfuse:${LANGFUSE_DB_PASSWORD:?set in .env}@langfuse-db:5432/langfuse
+      NEXTAUTH_SECRET: ${LANGFUSE_NEXTAUTH_SECRET:?set in .env}
+      SALT: ${LANGFUSE_SALT:?set in .env}
+      NEXTAUTH_URL: ${LANGFUSE_URL:-http://localhost:3000}
+    ports:
+      - "127.0.0.1:${LANGFUSE_PORT:-3000}:3000"
+    networks:
+      - internal
+    restart: unless-stopped
+
+networks:
+  internal:
+    internal: true
+
+volumes:
+  qdrant_data:
+  langfuse_db:

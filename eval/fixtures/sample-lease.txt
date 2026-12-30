@@ -1,0 +1,55 @@
+SYNTHETIC COMMERCIAL LEASE — COMPLIANCE EVALUATION FIXTURE
+This document is fictional test data. It contains no real parties, no real
+property, and no client information. Use for offline layout and retrieval tests.
+
+[PAGE 1 — COVER AND PARTIES]
+Commercial Lease Agreement
+Landlord: Example Holdings Lda (synthetic)
+Tenant: Sample Operations Lda (synthetic)
+Premises: Floor 3 and Floor 4, Rua Exemplo 100, Lisbon (synthetic)
+Commencement Date: 1 January 2026
+Initial Term: 5 years
+
+[PAGE 2 — CLAUSE 4: RENT AND DEPOSIT]
+4.1 Security deposit: within five business days of signing, the Tenant pays a
+security deposit equal to three months of base rent. The deposit is held in a
+segregated account and returned within 30 days after the Premises are vacated.
+4.2 Rent is payable monthly in advance, without deduction or set-off.
+4.3 Any amount more than 10 days late accrues a late fee of 2% of the overdue
+amount per month, without prejudice to any other remedy.
+
+[PAGE 3 — CLAUSE 5: REPAIRS AND MAINTENANCE]
+5.1 The Tenant keeps the interior of the Premises in good repair.
+5.2 The Landlord maintains the common areas, roof, exterior walls and lifts.
+5.3 Structural repairs are the Landlord's responsibility, capped at 50,000 EUR
+per event; costs above the cap are shared equally between the parties.
+5.4 The Tenant may not alter load-bearing walls without prior written consent.
+
+[PAGE 4 — RENT SCHEDULE TABLE]
+| Period   | Suite A (EUR/month) | Suite B (EUR/month) |
+|----------|---------------------|---------------------|
+| Months 1-6  | 4,200            | 6,000               |
+| Months 7-12 | 4,500            | 6,400               |
+| Months 13-24 | 4,700           | 6,700               |
+| Months 25-60 | 5,000           | 7,100               |
+
+[PAGE 5 — CLAUSE 7: TERM AND TERMINATION]
+7.1 This lease runs for the Initial Term unless terminated earlier under this
+Clause 7.
+7.2 Either party may terminate this lease by giving 90 days written notice to
+the other party.
+7.3 Termination does not release the Tenant from rent already due.
+
+[PAGE 6 — CLAUSE 9: RENEWAL OPTION]
+9.1 The Tenant has one option to renew for a five-year term, exercisable by
+written notice no later than 180 days before the end of the Initial Term.
+9.2 Rent during the renewal term is the then-prevailing market rent.
+
+[PAGE 7 — CLAUSE 12: GOVERNING LAW AND DISPUTES]
+12.1 The parties will first attempt to resolve disputes through negotiation.
+12.2 If negotiation fails, the dispute is referred to the courts of Lisbon.
+12.3 This lease is governed by the laws of Portugal.
+
+[PAGE 8 — SIGNATURES]
+Signed for the Landlord: Example Holdings Lda (synthetic)
+Signed for the Tenant: Sample Operations Lda (synthetic)
